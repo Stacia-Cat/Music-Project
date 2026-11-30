@@ -58,9 +58,10 @@ void dacTone(unsigned long freq, int durationMs) {
 
 // Play notes and add a small delay between them
 void playNote(int freq, int duration) {
-  dacTone(freq, duration-25);
+  dacTone(freq, duration-20);
+  Serial.print("Frequency ");
   Serial.println(freq);
-  delay(25);
+  delay(20);
 }
 
 void setup() {
@@ -80,7 +81,7 @@ void setup() {
   }
   sensor.setDistanceMode(VL53L1X::Long);
   sensor.setMeasurementTimingBudget(50000);
-  sensor.startContinuous(50);
+  sensor.startContinuous(100);
 }
 
 int recalc(int value)
@@ -100,6 +101,9 @@ int recalc(int value)
 
 void loop() {
   //пересчитать диапазон
-  int w = recalc(sensor.read()); /*map(sensor.read(), 30, 295, 261, 587);*/ //какой ноте соответствует полученное значение
+  int d = sensor.read();
+  Serial.print("Distance ");
+  Serial.println(d);
+  int w = recalc(d); /*map(sensor.read(), 30, 295, 261, 587);*/ //какой ноте соответствует полученное значение
   playNote(w, 250);
 }
