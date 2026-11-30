@@ -58,10 +58,10 @@ void dacTone(unsigned long freq, int durationMs) {
 
 // Play notes and add a small delay between them
 void playNote(int freq, int duration) {
-  dacTone(freq, duration-20);
+  dacTone(freq, duration/*-20*/);
   Serial.print("Frequency ");
   Serial.println(freq);
-  delay(20);
+  //delay(20);
 }
 
 void setup() {
