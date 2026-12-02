@@ -28,7 +28,7 @@ void calibrate() {
 const int BUFFER_SIZE = 128;
 unsigned int voltages[BUFFER_SIZE];
 
-void dacTone(unsigned long freq, int durationMs) {
+void dacTone(unsigned long freq, int durationMs, int volume) {
   // Start time to keep track of the duration
   int startTime = millis();
  
@@ -41,8 +41,9 @@ void dacTone(unsigned long freq, int durationMs) {
   int delayUs = 1000000/freq/steps - usPerCommand;
 
   // Precalculate Sine Values (1 - 4095)
+  float amp = volume / 100.0; //0.0 ... 1.0
   for(unsigned char i = 0; i < steps; i++) {
-    voltages[i] = (sin(i*3.14*2/steps) + 1) * 2047 + 1;
+    voltages[i] = 2048 + sin(i*PI*2/steps) * 2047 * amp;
   }
 
   // Start Output
@@ -58,7 +59,8 @@ void dacTone(unsigned long freq, int durationMs) {
 
 // Play notes and add a small delay between them
 void playNote(int freq, int duration) {
-  dacTone(freq, duration/*-20*/);
+  int volume = 20; //от 0 до 100 в % (обычная регулировка громкости)
+  dacTone(freq, duration, volume);
   Serial.print("Frequency ");
   Serial.println(freq);
   //delay(20);
