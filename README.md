@@ -1,2 +1,2 @@
 # Music-Project
-Актуальная версия основной программы - mcp4725-tone-generation-laser.ino
+Актуальная версия основной программы - main-program.ino
